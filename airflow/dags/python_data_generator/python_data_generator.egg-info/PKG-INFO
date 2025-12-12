@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: python_data_generator
+Version: 0.1.0
+Requires-Dist: Faker==23.3.0
+Requires-Dist: SQLAlchemy<2.0
+Requires-Dist: psycopg2-binary==2.9.9
+Dynamic: requires-dist

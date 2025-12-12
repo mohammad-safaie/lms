@@ -1,0 +1,147 @@
+[2025-11-27T14:14:20.425+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-11-27T14:14:20.445+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: user_flow_dag.run_user_flow_task scheduled__2025-11-27T14:14:10+00:00 [queued]>
+[2025-11-27T14:14:20.450+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: user_flow_dag.run_user_flow_task scheduled__2025-11-27T14:14:10+00:00 [queued]>
+[2025-11-27T14:14:20.450+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-11-27T14:14:20.459+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): run_user_flow_task> on 2025-11-27 14:14:10+00:00
+[2025-11-27T14:14:20.464+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=536) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-11-27T14:14:20.464+0000] {standard_task_runner.py:63} INFO - Started process 537 to run task
+[2025-11-27T14:14:20.464+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'user_flow_dag', 'run_user_flow_task', 'scheduled__2025-11-27T14:14:10+00:00', '--job-id', '78', '--raw', '--subdir', 'DAGS_FOLDER/user_flow_dag.py', '--cfg-path', '/tmp/tmpr41h4gah']
+[2025-11-27T14:14:20.465+0000] {standard_task_runner.py:91} INFO - Job 78: Subtask run_user_flow_task
+[2025-11-27T14:14:20.474+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-11-27T14:14:20.495+0000] {task_command.py:426} INFO - Running <TaskInstance: user_flow_dag.run_user_flow_task scheduled__2025-11-27T14:14:10+00:00 [running]> on host 2062f4bab17b
+[2025-11-27T14:14:20.554+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='user_flow_dag' AIRFLOW_CTX_TASK_ID='run_user_flow_task' AIRFLOW_CTX_EXECUTION_DATE='2025-11-27T14:14:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-11-27T14:14:10+00:00'
+[2025-11-27T14:14:20.555+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-11-27T14:14:20.575+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-11-27T14:14:20.576+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1910, in _execute_context
+    self.dialect.do_execute(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 736, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "users_email_key"
+DETAIL:  Key (email)=(uwalters@example.net) already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/airflow/dags/python_data_generator/user_flow.py", line 49, in _commit
+    self.db.commit()
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1454, in commit
+    self._transaction.commit(_to_root=self.future)
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 832, in commit
+    self._prepare_impl()
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 811, in _prepare_impl
+    self.session.flush()
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 3449, in flush
+    self._flush(objects)
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 3588, in _flush
+    with util.safe_reraise():
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
+    compat.raise_(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 3549, in _flush
+    flush_context.execute()
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py", line 456, in execute
+    rec.execute(self)
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py", line 630, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py", line 245, in save_obj
+    _emit_insert_statements(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py", line 1097, in _emit_insert_statements
+    c = connection._execute_20(
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1710, in _execute_20
+    return meth(self, args_10style, kwargs_10style, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 334, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1577, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1953, in _execute_context
+    self._handle_dbapi_exception(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2134, in _handle_dbapi_exception
+    util.raise_(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1910, in _execute_context
+    self.dialect.do_execute(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 736, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "users_email_key"
+DETAIL:  Key (email)=(uwalters@example.net) already exists.
+
+[SQL: INSERT INTO users (uid, first_name, last_name, email, username, password, role, create_date) VALUES (%(uid)s, %(first_name)s, %(last_name)s, %(email)s, %(username)s, %(password)s, %(role)s, %(create_date)s)]
+[parameters: {'uid': '4dab226f-af06-4310-be9a-3dcb47f9a071', 'first_name': 'Michael', 'last_name': 'Murray', 'email': 'uwalters@example.net', 'username': 'clinedaniel', 'password': 'S5AQPnYi_1', 'role': 'student', 'create_date': datetime.datetime(2025, 11, 27, 14, 14, 20, 574808)}]
+(Background on this error at: https://sqlalche.me/e/14/gkpj)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/airflow/dags/python_data_generator/user_flow.py", line 69, in create_student
+    self._commit()
+  File "/opt/airflow/dags/python_data_generator/user_flow.py", line 52, in _commit
+    raise RuntimeError(f"Database commit failed: {e}")
+RuntimeError: Database commit failed: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "users_email_key"
+DETAIL:  Key (email)=(uwalters@example.net) already exists.
+
+[SQL: INSERT INTO users (uid, first_name, last_name, email, username, password, role, create_date) VALUES (%(uid)s, %(first_name)s, %(last_name)s, %(email)s, %(username)s, %(password)s, %(role)s, %(create_date)s)]
+[parameters: {'uid': '4dab226f-af06-4310-be9a-3dcb47f9a071', 'first_name': 'Michael', 'last_name': 'Murray', 'email': 'uwalters@example.net', 'username': 'clinedaniel', 'password': 'S5AQPnYi_1', 'role': 'student', 'create_date': datetime.datetime(2025, 11, 27, 14, 14, 20, 574808)}]
+(Background on this error at: https://sqlalche.me/e/14/gkpj)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/airflow/dags/python_data_generator/user_flow.py", line 192, in generate_user_flow
+    student = self.create_student()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/python_data_generator/user_flow.py", line 72, in create_student
+    raise RuntimeError(f"Failed to create student: {e}")
+RuntimeError: Failed to create student: Database commit failed: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "users_email_key"
+DETAIL:  Key (email)=(uwalters@example.net) already exists.
+
+[SQL: INSERT INTO users (uid, first_name, last_name, email, username, password, role, create_date) VALUES (%(uid)s, %(first_name)s, %(last_name)s, %(email)s, %(username)s, %(password)s, %(role)s, %(create_date)s)]
+[parameters: {'uid': '4dab226f-af06-4310-be9a-3dcb47f9a071', 'first_name': 'Michael', 'last_name': 'Murray', 'email': 'uwalters@example.net', 'username': 'clinedaniel', 'password': 'S5AQPnYi_1', 'role': 'student', 'create_date': datetime.datetime(2025, 11, 27, 14, 14, 20, 574808)}]
+(Background on this error at: https://sqlalche.me/e/14/gkpj)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/user_flow_dag.py", line 10, in run_user_flow
+    uf.generate_user_flow()
+  File "/opt/airflow/dags/python_data_generator/user_flow.py", line 214, in generate_user_flow
+    raise RuntimeError(f"User flow failed: {e}")
+RuntimeError: User flow failed: Failed to create student: Database commit failed: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "users_email_key"
+DETAIL:  Key (email)=(uwalters@example.net) already exists.
+
+[SQL: INSERT INTO users (uid, first_name, last_name, email, username, password, role, create_date) VALUES (%(uid)s, %(first_name)s, %(last_name)s, %(email)s, %(username)s, %(password)s, %(role)s, %(create_date)s)]
+[parameters: {'uid': '4dab226f-af06-4310-be9a-3dcb47f9a071', 'first_name': 'Michael', 'last_name': 'Murray', 'email': 'uwalters@example.net', 'username': 'clinedaniel', 'password': 'S5AQPnYi_1', 'role': 'student', 'create_date': datetime.datetime(2025, 11, 27, 14, 14, 20, 574808)}]
+(Background on this error at: https://sqlalche.me/e/14/gkpj)
+[2025-11-27T14:14:20.586+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=user_flow_dag, task_id=run_user_flow_task, run_id=scheduled__2025-11-27T14:14:10+00:00, execution_date=20251127T141410, start_date=20251127T141420, end_date=20251127T141420
+[2025-11-27T14:14:20.594+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 78 for task run_user_flow_task (User flow failed: Failed to create student: Database commit failed: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "users_email_key"
+DETAIL:  Key (email)=(uwalters@example.net) already exists.
+
+[SQL: INSERT INTO users (uid, first_name, last_name, email, username, password, role, create_date) VALUES (%(uid)s, %(first_name)s, %(last_name)s, %(email)s, %(username)s, %(password)s, %(role)s, %(create_date)s)]
+[parameters: {'uid': '4dab226f-af06-4310-be9a-3dcb47f9a071', 'first_name': 'Michael', 'last_name': 'Murray', 'email': 'uwalters@example.net', 'username': 'clinedaniel', 'password': 'S5AQPnYi_1', 'role': 'student', 'create_date': datetime.datetime(2025, 11, 27, 14, 14, 20, 574808)}]
+(Background on this error at: https://sqlalche.me/e/14/gkpj); 537)
+[2025-11-27T14:14:20.637+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-11-27T14:14:20.665+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-11-27T14:14:20.666+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
